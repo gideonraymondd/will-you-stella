@@ -1,11 +1,35 @@
 export const gifts = [
-  { code: "KADO-01", title: "Sesuatu yang kecil", icon: "🎁", opened: true },
-  { code: "KADO-02", title: "Untuk hari yang cerah", icon: "🌷", opened: true },
-  { code: "KADO-03", title: "Buka saat kamu siap", icon: "💌", opened: false },
-  { code: "KADO-04", title: "Satu kenangan lagi", icon: "🧸", opened: false },
-  { code: "KADO-05", title: "Bab paling istimewa", icon: "💙", opened: false },
+  {
+    code: "KADO-01",
+    title: "Powerbank",
+    icon: "🔋",
+    reason: "Tiap kamu keluar, aku selalu ingat baterai kamu. Sering lowbat dan kamu nggak sempat isi, jadi ini biar kamu selalu punya cadangan.",
+  },
+  {
+    code: "KADO-02",
+    title: "Charger",
+    icon: "🔌",
+    reason: "Aku ingat chargermu rusak. Jadi ini biar kamu nggak repot lagi.",
+  },
+  {
+    code: "KADO-03",
+    title: "Loaker",
+    icon: "🍪",
+    reason: "Waktu ke supermarket, kamu bilang belum pernah nyoba dan katanya enak. Jadi aku beliin.",
+  },
+  {
+    code: "KADO-04",
+    title: "TOP hitam putih",
+    icon: "🍫",
+    reason: "Waktu aku beliin cokelat, kamu bilang paling suka TOP hitam putih. Jadi aku beliin itu wkwk.",
+  },
+  {
+    code: "KADO-05",
+    title: "Samyang",
+    icon: "🌶️",
+    reason: "Waktu itu kamu mau nyoba tapi sungkan. Jadi sekarang aku beliin wkwk.",
+  },
 ];
-
 export const galleryItems = [
   { title: "Hari yang terasa ringan", date: "Sebuah sore yang hangat", tone: "sunset" },
   { title: "Langit biru kita", date: "Momen kecil, cerita panjang", tone: "sky" },
