@@ -13,6 +13,7 @@ export function GalleryPage({ reducedMotion, setReducedMotion, galleryIndex, set
   const [files, setFiles] = useState<{ id: string; name: string }[]>([]);
   const [status, setStatus] = useState("loading");
   const detailDialog = useRef<HTMLDialogElement>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/gallery", { signal: controller.signal })
@@ -43,19 +44,19 @@ export function GalleryPage({ reducedMotion, setReducedMotion, galleryIndex, set
             return <button key={file.id} className={`polaroid ${offset === 0 ? "polaroid-active" : ""}`} style={{ transform: `translateX(${position * 75}px) translateY(${offset === 0 ? 0 : 12 + Math.abs(position) * 7}px) rotate(${position * 8}deg) scale(${offset === 0 ? 1 : 0.88})`, zIndex: offset === 0 ? 5 : 3 }} onClick={() => setGalleryIndex(i)} aria-label={`Pilih foto ${file.name}`}>
               {/* Drive images are served through the gallery endpoint. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="drive-photo" src={`/api/gallery?image=${encodeURIComponent(file.id)}`} alt={file.name}/>
+              <img className="drive-photo" src={`/api/gallery?image=${encodeURIComponent(file.id)}&size=thumb`} alt={file.name} loading="lazy" decoding="async"/>
               <span className="polaroid-caption"><strong>{file.name}</strong><span className="polaroid-date">♡ &nbsp; DENGAN SAYANG</span></span>
             </button>;
           })}</div>
           <button className="gallery-control next" onClick={() => setGalleryIndex((index + 1) % files.length)} aria-label="Foto berikutnya">→</button>
         </div>
         <p className="placeholder-note">{index + 1} dari {files.length} foto · {files[index].name}</p>
-        <button className="button button-soft gallery-detail-button" onClick={() => detailDialog.current?.showModal()} aria-label="Lihat detail foto">🔍 <span>Lihat detail</span></button>
-        <dialog ref={detailDialog} className="gallery-detail-dialog" onClick={(event) => { if (event.target === event.currentTarget) detailDialog.current?.close(); }}>
+        <button className="button button-soft gallery-detail-button" onClick={() => { setDetailOpen(true); detailDialog.current?.showModal(); }} aria-label="Lihat detail foto">🔍 <span>Lihat detail</span></button>
+        <dialog ref={detailDialog} className="gallery-detail-dialog" onClose={() => setDetailOpen(false)} onClick={(event) => { if (event.target === event.currentTarget) detailDialog.current?.close(); }}>
           <div className="gallery-detail-content">
             <button className="gallery-detail-close" onClick={() => detailDialog.current?.close()} aria-label="Tutup detail">×</button>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/api/gallery?image=${encodeURIComponent(files[index].id)}`} alt={files[index].name}/>
+            {detailOpen && <img src={`/api/gallery?image=${encodeURIComponent(files[index].id)}`} alt={files[index].name} decoding="async"/>}
             <p>{files[index].name}</p>
           </div>
         </dialog>
