@@ -34,7 +34,7 @@ export function ReasonsPage({ reducedMotion }: Props) {
     <section className="page-panel reasons-panel">
       <div className="page-intro centered">
         <p className="eyebrow">SEDIKIT DARI SERIBU</p>
-        <h1>Seribu alasan,<br /><em>dan masih bertambah.</em></h1>
+        <h1>Stoples alasan,<br /><em>dan masih bertambah.</em></h1>
         <p>Satu catatan kecil untuk mengingatkanmu betapa berharganya dirimu.</p>
       </div>
 

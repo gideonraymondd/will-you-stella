@@ -8,7 +8,7 @@ export function Sidebar({ page, setPage }: { page: Page; setPage: (page: Page) =
     <aside className="sidebar">
       <button className="brand-lockup" onClick={() => setPage("home")} aria-label="Kembali ke beranda">
         <span className="brand-mark">♡</span>
-        <span><strong>{siteConfig.appTitle}</strong><small>bwat cayangg cayang cuuu 🫶🫶</small></span>
+        <span><strong>{siteConfig.appTitle}</strong><small>bwat cayangg cuuu 🫶🫶</small></span>
       </button>
       <nav className="side-nav" aria-label="Menu utama">
         {navigation.map((item) => <button key={item.id} aria-current={page === item.id ? "page" : undefined} className={page === item.id ? "nav-item active" : "nav-item"} onClick={() => setPage(item.id)}><span className="nav-icon">{item.icon}</span>{item.label}{item.id === "question" && <span className="nav-sparkle">✦</span>}</button>)}

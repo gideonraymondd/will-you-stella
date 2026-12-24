@@ -2,31 +2,31 @@ export const gifts = [
   {
     code: "KADO-01",
     title: "Powerbank",
-    icon: "🔋",
+    icon: "▮",
     reason: "Tiap kamu keluar, aku selalu ingat baterai kamu. Sering lowbat dan kamu nggak sempat isi, jadi ini biar kamu selalu punya cadangan.",
   },
   {
     code: "KADO-02",
     title: "Charger",
-    icon: "🔌",
+    icon: "⌁",
     reason: "Aku ingat chargermu rusak. Jadi ini biar kamu nggak repot lagi.",
   },
   {
     code: "KADO-03",
     title: "Loaker",
-    icon: "🍪",
+    icon: "✿",
     reason: "Waktu ke supermarket, kamu bilang belum pernah nyoba dan katanya enak. Jadi aku beliin.",
   },
   {
     code: "KADO-04",
     title: "TOP hitam putih",
-    icon: "🍫",
+    icon: "♡",
     reason: "Waktu aku beliin cokelat, kamu bilang paling suka TOP hitam putih. Jadi aku beliin itu wkwk.",
   },
   {
     code: "KADO-05",
     title: "Samyang",
-    icon: "🌶️",
+    icon: "✦",
     reason: "Waktu itu kamu mau nyoba tapi sungkan. Jadi sekarang aku beliin wkwk.",
   },
 ];

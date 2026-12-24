@@ -19,7 +19,7 @@ export const reasons = [
   "akuu sukaaa kamu yang mandiri, punya kesibukan dan dunia sendiri.",
   "tapi jangan lupa kalau ada akuu juga yaaaa 🫶",
   "akuu mau dengerin cerita kamuuu, bahkan kalau ceritanya muter muter sekalipun 😭",
-  "akuu sukaaa kalau kamu manja dikit, DIKIT AJA KATANYA WKWKWK.",
+  "akuu sukaaa kalau kamu manja dikit",
   "akuu pengen ketemu kamuuu lagiiii, kapan yaaaaa 😭",
   "kenapa kalau sama kamuuu waktu cepet bangeeettt sihhh.",
   "akuu sukaaa semua hal random tentang kamuuu.",

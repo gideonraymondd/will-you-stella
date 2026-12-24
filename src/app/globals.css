@@ -337,3 +337,80 @@ h1, h2, p { overflow-wrap: anywhere; }
 @media (prefers-reduced-motion: reduce) { .gift-note { animation: none; } .gift-box { transition: none; } }
 @media (max-width: 760px) { .gift-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } .gift-box { min-height: 150px; } }
 .gift-box { cursor: pointer; }
+
+.booth-layout.format-step { max-width: 640px; }
+.format-presets { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 4px 0 16px; }
+.preset-chip { min-height: 32px; padding: 0 12px; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-muted); font-size: 11px; cursor: pointer; transition: transform .15s; }
+.preset-chip:hover { transform: translateY(-1px); }
+.preset-chip.active { border-color: var(--color-primary-strong); background: var(--color-primary); color: #fff; }
+.format-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.format-col { display: grid; gap: 8px; justify-items: start; }
+.format-col .strip-picker { max-width: none; width: 100%; }
+.format-col .strip-preview { width: 100%; max-width: 240px; justify-self: center; margin: 0 auto; }
+.format-step .strip-next { margin-top: 16px; }
+@media (max-width: 560px) { .format-grid { grid-template-columns: 1fr; } }
+
+.strip-preview.mini { max-width: 150px; margin: 0 auto; padding: 5px; gap: 3px; }
+.mini-slot { display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: 4px; background: none; cursor: pointer; }
+.mini-slot img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+.mini-slot > span { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 3px; background: var(--color-surface-soft); color: var(--color-primary-strong); font-size: 10px; }
+.mini-slot.target { outline: 2px dashed var(--color-accent); outline-offset: 1px; }
+.mini-slot.selected { outline: 2px solid var(--color-primary-strong); outline-offset: 1px; }
+.capture-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; }
+.capture-view,.final-view { display: grid; gap: 10px; justify-items: center; width: 100%; }
+.capture-view .booth-actions,.final-view .booth-actions { justify-content: center; }
+.strip-final { display: block; width: 100%; max-width: 260px; margin: 0 auto; border-radius: 6px; box-shadow: 0 12px 26px rgba(54,100,130,.16); }
+
+.strip-preview.grid5 { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); aspect-ratio: 1; gap: 3px; background: transparent; border: 1px dashed var(--color-border); }
+.strip-preview.grid5 > .mini-hole,.strip-preview.grid5 > .mini-cell { display: block; width: 100%; aspect-ratio: 1; background: transparent; border: 0; }
+.mini-slot { height: auto; }
+.mini-label { display: grid; place-items: center; width: 100%; height: 100%; color: var(--color-primary-strong); font-size: 9px; }
+
+/* Preview dibuat jelas: kartu kertas besar, mudah dilihat di setiap tahap. */
+.booth-layout.format-step { max-width: 720px; }
+.format-grid { gap: 28px; align-items: start; }
+.format-col { width: 100%; align-content: start; }
+.format-col .eyebrow { margin: 0 0 2px; }
+.format-col .strip-picker { width: 100%; max-width: 250px; justify-self: center; gap: 6px; }
+.format-col .strip-cell { border-radius: 8px; }
+.strip-preview.grid5 { width: 100%; max-width: 250px; justify-self: center; margin: 0 auto; padding: 12px; gap: 5px; background: #fffefa; border: 1px solid var(--color-border); border-radius: 14px; box-shadow: 0 14px 30px rgba(54,100,130,.14); }
+.strip-preview.grid5 > .mini-cell .mini-label { font-size: 11px; font-weight: 700; }
+.capture-view .strip-preview.grid5,.final-view .strip-preview.grid5 { max-width: 220px; }
+.capture-view > .eyebrow,.final-view > .eyebrow { margin: 0; }
+.strip-final { max-width: 300px; border-radius: 10px; }
+@media (max-width: 560px) { .booth-layout.format-step { max-width: 100%; } .format-grid { gap: 18px; } }
+
+/* Preview kecil di hasil akhir, klik untuk zoom. Kamera tidak ditampilkan. */
+.camera-sink { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
+.strip-thumb { position: relative; display: grid; justify-items: center; gap: 4px; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.strip-final { max-width: 150px; border-radius: 8px; }
+.strip-thumb-hint { color: var(--color-muted); font-size: 10px; }
+.zoom-overlay { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(12,22,32,.86); cursor: zoom-out; }
+.zoom-overlay img { max-width: min(92vw, 520px); max-height: 86vh; width: auto; height: auto; border-radius: 10px; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+.zoom-hint { position: absolute; bottom: 18px; left: 0; right: 0; color: #fff; font-size: 12px; text-align: center; }
+
+/* Tahap jepret: tombol dan timer di bawah preview. */
+.countdown-wrap { position: relative; width: 100%; max-width: 220px; margin: 0 auto; }
+.countdown { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 14px; background: rgba(36,68,91,.28); color: #fff; font-family: Georgia, serif; font-size: 64px; text-shadow: 0 4px 18px rgba(36,68,91,.5); pointer-events: none; }
+.timer-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.timer-row .preset-chip:disabled { opacity: .5; cursor: not-allowed; }
+
+/* Tiga tahap terpisah: layout, jepret, bingkai & filter. */
+.strip-panel [hidden] { display: none !important; }
+.style-view { display: grid; gap: 10px; justify-items: center; width: 100%; }
+.style-view .booth-settings { width: 100%; }
+.style-view .booth-actions { justify-content: center; }
+.camera-live { display: grid; justify-items: center; width: 100%; }
+.camera-live video { width: 100%; max-width: 260px; aspect-ratio: 4 / 3; object-fit: cover; transform: scaleX(-1); border-radius: 14px; background: #dfeef8; box-shadow: 0 12px 26px rgba(54,100,130,.14); }
+.camera-off { display: grid; place-items: center; gap: 4px; width: 100%; max-width: 260px; aspect-ratio: 4 / 3; border-radius: 14px; background: var(--color-surface-soft); color: var(--color-primary-strong); }
+.camera-off span { font-size: 28px; }
+.camera-off small { color: var(--color-muted); font-size: 11px; }
+
+/* Pilihan filter disusun horizontal. */
+.style-view .filter-options { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; width: 100%; }
+.style-view .filter-option { min-width: 0; }
+@media (max-width: 560px) { .style-view .filter-options { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 4px; } .style-view .filter-option { flex: 0 0 64px; } }
+
+.redo-picker { display: grid; gap: 8px; justify-items: center; width: 100%; max-width: 220px; }
+.redo-picker .strip-preview.grid5 { width: 100%; }
+.letter-love { font-family: Georgia, serif; font-weight: 700; color: var(--color-primary-strong); }
